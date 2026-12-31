@@ -1,0 +1,27 @@
+[main]
+file_path = "../pes/default.xex"
+out_directory_path = "../ppc"
+switch_table_file_path = "pes_switch_tables.toml"
+
+skip_lr = false
+skip_msr = false
+ctr_as_local = false
+xer_as_local = false
+reserved_as_local = false
+cr_as_local = false
+non_argument_as_local = false
+non_volatile_as_local = false
+
+# Located by byte pattern in the decoded PE (std/ld r14..r31 prologue helpers).
+restgprlr_14_address = 0x82AFFE20
+savegprlr_14_address = 0x82AFFDD0
+restfpr_14_address = 0x82B01EEC
+savefpr_14_address = 0x82B01EA0
+restvmx_14_address = 0x82B03F38
+savevmx_14_address = 0x82B03CA0
+restvmx_64_address = 0x82B03FCC
+savevmx_64_address = 0x82B03D34
+
+functions = [
+    { address = 0x824E36F8, size = 0x25C },
+]

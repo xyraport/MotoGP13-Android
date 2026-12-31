@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- RAW613 -->
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html{font-size:calc(100vh / 29)}
+body{height:100vh;overflow:hidden;background:#0b0d12 url(bg.jpg) 50% 68%/cover;font-family:sans-serif;color:#fff}
+.skew{transform:skewX(-8deg);border-radius:.4rem;border:1px solid rgba(255,255,255,.18);background:rgba(18,20,30,.86)}
+button{color:#fff;font:inherit;font-weight:900;font-style:italic;text-transform:uppercase;cursor:pointer}
+#main,#set{position:absolute;inset:0}
+h1{position:absolute;left:2.2rem;top:1.4rem;font-size:3.6rem;font-style:italic;font-weight:900;transform:skewX(-6deg);text-shadow:0 .2rem .6rem #000}
+h1:after,.line{content:"";display:block;height:.18rem;background:linear-gradient(90deg,#ff3b1f 47%,#fff 50%,#1b84ff 53%)}
+#top{position:absolute;right:2.2rem;top:1.4rem;display:flex;gap:.6rem}
+#top>*{padding:.6rem 1rem;font-size:1rem;font-family:monospace;font-weight:bold}
+#menu{position:absolute;left:2.2rem;bottom:1.8rem;display:flex;gap:1rem}
+#menu button{padding:1.1rem 2rem;font-size:1.25rem}
+#menu button.go{background:#e63917;padding:1.1rem 3rem}
+#set{display:none;padding:1.4rem 5rem}
+#panel{height:100%;background:rgba(17,19,28,.94);border-top:.3rem solid #d80c00;border-radius:1.2rem;padding:1.2rem 1.6rem;display:flex;flex-direction:column;gap:.9rem}
+#bar{display:flex;gap:.7rem}
+#bar button{padding:.65rem 1.6rem;font-size:1.05rem}
+#bar .r{margin-left:auto}
+.row.wide{grid-column:1/-1;font-size:.95rem;font-weight:normal;word-break:break-all}
+button.on{background:#0072e5;border-color:#6cb8ff}
+button.hot{background:#e63917;border-color:#ff8a6a}
+#rows{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.4rem;align-content:start}
+.row{display:flex;align-items:center;justify-content:space-between;min-height:3.6rem;padding:0 1rem;border:1px solid rgba(255,255,255,.14);border-radius:.45rem;background:rgba(255,255,255,.05);font-weight:bold;font-size:1.05rem}
+.row span{display:flex;gap:.4rem}
+.row button{padding:.5rem .9rem;font-size:.9rem}
+#msg{position:absolute;right:2rem;bottom:1.6rem;padding:.7rem 1.2rem;display:none;font-weight:bold}
+</style></head><body>
+<div id="main">
+  <h1>MOTOGP 13</h1>
+  <div id="top"><div class="skew" id="chip"></div><button class="skew" id="lang" onclick="lang()"></button></div>
+  <div id="menu">
+    <button class="skew go" onclick="B.play()">&#9654; <b data-t="play"></b></button>
+    <button class="skew" onclick="show(1)" data-t="settings"></button>
+    <button class="skew" onclick="saveLog()" data-t="log"></button>
+    <button class="skew" onclick="tab(3);show(1)" data-t="data"></button>
+  </div>
+</div>
+<div id="set"><div id="panel">
+  <div id="bar">
+    <button class="skew" id="t0" onclick="tab(0)" data-t="controls"></button>
+    <button class="skew" id="t1" onclick="tab(1)" data-t="graphics"></button>
+    <button class="skew" id="t2" onclick="tab(2)" data-t="adv"></button>
+    <button class="skew" id="t3" onclick="tab(3)" data-t="data"></button>
+    <button class="skew r" onclick="show(0)" data-t="menu"></button>
+  </div>
+  <div class="line"></div>
+  <div id="rows"></div>
+</div></div>
+<div class="skew" id="msg"></div>
+<script>
+var B=window.AndroidBridge||{get:function(){return '{}'},set:function(){},play:function(){},log:function(){},controls:function(){}};
+var T={en:{play:'Play',settings:'Settings',log:'Download Log',data:'Game Data',controls:'Controls',graphics:'Graphics',adv:'Advanced',menu:'Main Menu',on:'On',off:'Off',touch:'Touch Buttons',pad:'Gamepad',vib:'Vibration',layout:'Button Layout',edit:'Customize',audio:'Audio',scale:'Render Scale',res:'Screen Resolution',fsr:'AMD FSR',sharp:'FSR Sharpness',msaa:'Anti-Aliasing',hud:'Performance HUD',soft:'Soft',mid:'Medium',max:'Sharp',logmsg:'Creating log...',preset:'Quality Preset',low:'Low',med:'Medium',high:'High',wide:'Widescreen',gen:'Frame Generation',mult:'Internal Resolution',fps:'FPS Limit',heat:'Heat Protection',load:'GPU Load Scaling',lowmem:'Low Memory Mode',hint:'Performance Boost',warm:'Prewarm All Shaders',p2:'Gamepad as Player 2',game:'Game',ready:'Ready',missing:'Not installed',folder:'Game Folder',choose:'Select',iso:'Install from ISO',install:'Install',access:'File Access',grant:'Allow',backup:'Backup Save',restore:'Restore Save',auto:'Restore Auto Backup',run:'Run'},
+id:{play:'Main',settings:'Setelan',log:'Unduh Log',data:'Data Game',controls:'Kontrol',graphics:'Grafis',adv:'Lanjutan',menu:'Menu Utama',on:'Nyala',off:'Mati',touch:'Tombol Sentuh',pad:'Gamepad',vib:'Getaran',layout:'Posisi Tombol',edit:'Atur',audio:'Suara',scale:'Skala Render',res:'Resolusi Layar',fsr:'AMD FSR',sharp:'Ketajaman FSR',msaa:'Anti-Aliasing',hud:'Info Performa',soft:'Lembut',mid:'Sedang',max:'Tajam',logmsg:'Membuat log...',preset:'Preset Kualitas',low:'Rendah',med:'Sedang',high:'Tinggi',wide:'Layar Lebar',gen:'Frame Generation',mult:'Resolusi Internal',fps:'Batas FPS',heat:'Proteksi Panas',load:'Skala Beban GPU',lowmem:'Mode Hemat Memori',hint:'Dorongan Performa',warm:'Siapkan Semua Shader',p2:'Gamepad Jadi Pemain 2',game:'Game',ready:'Siap',missing:'Belum terpasang',folder:'Folder Game',choose:'Pilih',iso:'Pasang dari ISO',install:'Pasang',access:'Izin File',grant:'Izinkan',backup:'Cadangkan Save',restore:'Pulihkan Save',auto:'Pulihkan Backup Otomatis',run:'Jalankan'}};
+var L='en',cur=0,S={};
+try{L=localStorage.getItem('lang')||'en'}catch(e){}
+var ONOFF=[['1','on'],['0','off']],PCT=[['50','50%'],['75','75%'],['100','100%']];
+var R=[[['touch','touch',ONOFF],['gamepad','pad',ONOFF],['vibration','vib',ONOFF],['audio','audio',ONOFF],['layout','layout',null,'controls','edit']],
+       [['preset','preset',[['LOW','low'],['MEDIUM','med'],['HIGH','high']]],['res','res',PCT],['mult','mult',[['0.5','0.5x'],['1','1x'],['1.5','1.5x'],['2','2x'],['3','3x']]],['fps','fps',[['30','30'],['45','45'],['60','60']]],['gen','gen',ONOFF],['wide','wide',ONOFF],['fsr','fsr',ONOFF],['sharp','sharp',[['1.0','soft'],['0.2','mid'],['0.0','max']]],['msaa','msaa',ONOFF],['hud','hud',ONOFF]],
+       [['heat','heat',ONOFF],['load','load',ONOFF],['lowmem','lowmem',ONOFF],['hint','hint',ONOFF],['warm','warm',ONOFF],['p2','p2',ONOFF]],
+       [['folder','folder',null,'folder','choose'],['iso','iso',null,'install','install'],['access','access',null,'access','grant'],['backup','backup',null,'backup','run'],['restore','restore',null,'restore','choose'],['auto','auto',null,'restoreAuto','run']]];
+function t(k){return T[L][k]||k}
+function load(){try{S=JSON.parse(B.get())}catch(e){S={}}}
+function draw(){
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.getAttribute('data-t'))});
+  document.getElementById('lang').textContent=L.toUpperCase();
+  document.getElementById('chip').textContent='Render '+(S.scale||'75')+'% \u2022 '+(S.fsr==='1'?'FSR \u2022 ':'')+(S.touch==='0'?'Gamepad':'Touch');
+  for(var n=0;n<4;n++)document.getElementById('t'+n).className='skew'+(cur===n?' on':'');
+  var box=document.getElementById('rows');box.innerHTML='';
+  if(cur===3){var w=document.createElement('div');w.className='row wide';w.textContent=t('game')+': '+t(S.installed==='1'?'ready':'missing')+(S.dir?' - '+S.dir:'');box.appendChild(w)}
+  R[cur].forEach(function(r){
+    var d=document.createElement('div');d.className='row';d.innerHTML='<b></b><span></span>';d.firstChild.textContent=t(r[1]);
+    (r[2]||[['',r[4]]]).forEach(function(o){
+      var b=document.createElement('button');b.textContent=t(o[1]);
+      b.className='skew'+(!r[2]?' on':(String(S[r[0]])===o[0]?' hot':''));
+      b.onclick=function(){if(!r[2]){if(B[r[3]])B[r[3]]();return}B.set(r[0],o[0]);load();draw()};
+      d.lastChild.appendChild(b)});
+    box.appendChild(d)});
+}
+function show(s){document.getElementById('set').style.display=s?'block':'none';document.getElementById('main').style.display=s?'none':'block';draw()}
+function tab(n){cur=n;draw()}
+function lang(){L=L==='en'?'id':'en';try{localStorage.setItem('lang',L)}catch(e){}draw()}
+function saveLog(){var m=document.getElementById('msg');m.textContent=t('logmsg');m.style.display='block';B.log();setTimeout(function(){m.style.display='none'},2500)}
+function back(){if(document.getElementById('set').style.display==='block'){show(0);return true}return false}
+function refresh(){load();draw()}
+refresh();
+</script></body></html>

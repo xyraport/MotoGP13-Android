@@ -1,0 +1,70 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent" android:layout_height="match_parent"
+  android:orientation="vertical" android:background="#12161F" android:paddingStart="10dp" android:paddingEnd="10dp">
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="54dp" android:orientation="horizontal" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="250dp" android:layout_height="48dp" android:orientation="vertical" android:background="@drawable/ui_header" android:paddingStart="12dp" android:gravity="center_vertical">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MotoGP 13" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold|italic" android:includeFontPadding="false"/>
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RECOMPILED FOR ANDROID" android:textColor="#FFAEB4" android:textSize="9sp" android:textStyle="bold|italic"/>
+    </LinearLayout>
+    <TextView android:id="@+id/version_tag" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="10dp" android:textColor="#98A1B4" android:textSize="10sp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/ui_card" android:padding="8dp" android:text="ENGINE: XENONRECOMP  |  VULKAN" android:textColor="#D3D9E6" android:textSize="10sp"/>
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false">
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.9" android:orientation="vertical">
+      <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="28dp" android:scaleType="centerCrop" android:src="@drawable/launcher_hero" android:importantForAccessibility="no"/>
+        <Button android:id="@+id/play" android:layout_width="230dp" android:layout_height="60dp" android:layout_gravity="bottom|center_horizontal" android:background="@drawable/ui_race" android:text="@string/play" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold|italic"/>
+      </FrameLayout>
+      <TextView android:id="@+id/ready_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="4dp" android:background="@drawable/ui_ready" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:text="&#10003; RACE READY" android:textColor="#52E387" android:textSize="11sp" android:textStyle="bold"/>
+      <LinearLayout style="@style/UiCard" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="3" android:ellipsize="end" android:textColor="#D3D9E6" android:textSize="10sp"/>
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/direct_launch_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/direct_launch" android:textColor="#FFFFFF" android:textSize="11sp"/>
+      </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+      <LinearLayout style="@style/UiCard" android:layout_height="0dp" android:layout_weight="1">
+        <TextView style="@style/UiTitle" android:text="SAVE DATA"/>
+        <TextView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="Backup and restore" android:textColor="#98A1B4" android:textSize="10sp"/>
+        <Button android:id="@+id/tile_save" style="@style/UiBtn" android:layout_width="match_parent" android:layout_height="30dp" android:text="MANAGE SAVE"/>
+      </LinearLayout>
+      <LinearLayout style="@style/UiCard" android:layout_height="0dp" android:layout_weight="1">
+        <TextView style="@style/UiTitle" android:text="PATCHES &amp; MODS"/>
+        <TextView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="Patch and game data" android:textColor="#98A1B4" android:textSize="10sp"/>
+        <Button android:id="@+id/patches" style="@style/UiBtn" android:layout_width="match_parent" android:layout_height="30dp" android:text="MANAGE PATCHES"/>
+      </LinearLayout>
+      <LinearLayout style="@style/UiCard" android:layout_height="0dp" android:layout_weight="1.6">
+        <TextView style="@style/UiTitle" android:text="GAME SETTINGS"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+          <Button android:id="@+id/settings" style="@style/UiBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:text="Display"/>
+          <Button android:id="@+id/tile_controls" style="@style/UiBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:text="Controls"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+          <Button android:id="@+id/tile_audio" style="@style/UiBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:text="Audio"/>
+          <Button android:id="@+id/tile_touch" style="@style/UiBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:text="Touch Overlay"/>
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+      <LinearLayout style="@style/UiCard" android:layout_height="0dp" android:layout_weight="1">
+        <TextView style="@style/UiTitle" android:text="LOG &amp; CONSOLE"/>
+        <TextView android:id="@+id/detail_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/detail_text" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:background="@drawable/ui_log" android:padding="6dp" android:typeface="monospace" android:textColor="#D3D9E6" android:textSize="9sp"/>
+        <Button android:id="@+id/log" style="@style/UiBtn" android:layout_width="match_parent" android:layout_height="30dp" android:text="VIEW LOG"/>
+      </LinearLayout>
+      <LinearLayout style="@style/UiCard" android:layout_height="wrap_content" android:background="@drawable/ui_amber">
+        <TextView style="@style/UiTitle" android:text="UPDATE" android:textColor="#FFB23E"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto update: off" android:textColor="#FFFFFF" android:textSize="10sp"/>
+      </LinearLayout>
+      <Button android:id="@+id/entry_quit" style="@style/UiBtn" android:layout_width="match_parent" android:layout_height="34dp" android:text="@string/quit_launcher"/>
+    </LinearLayout>
+  </LinearLayout>
+
+  <Button android:id="@+id/driver" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+  <Button android:id="@+id/check_update" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+  <TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="20dp" android:gravity="center_vertical" android:singleLine="true" android:ellipsize="marquee" android:marqueeRepeatLimit="marquee_forever" android:textColor="#98A1B4" android:textSize="9sp"/>
+</LinearLayout>

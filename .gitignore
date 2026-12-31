@@ -1,0 +1,19 @@
+# File game tidak boleh masuk repo
+*.iso
+*.xex
+*.mix
+*.MIX
+default.xex
+game/
+# Build output
+build/
+build-android/
+prebuilt/
+*.apk
+*.so
+.gradle/
+local.properties
+# Rahasia
+.env
+*.keystore
+*.jks

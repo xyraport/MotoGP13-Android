@@ -1,0 +1,24 @@
+<resources>
+  <style name="UiCard">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:background">@drawable/ui_card</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:padding">8dp</item>
+    <item name="android:layout_marginBottom">6dp</item>
+  </style>
+  <style name="UiTitle">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="UiBtn">
+    <item name="android:background">@drawable/ui_btn</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:minHeight">0dp</item>
+    <item name="android:minWidth">0dp</item>
+    <item name="android:padding">2dp</item>
+  </style>
+</resources>
