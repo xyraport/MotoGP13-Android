@@ -4,16 +4,7 @@ An experimental Android port of MotoGP 13, created through static
 recompilation of the Xbox 360 version, with a native Android launcher.
 This project is under active development.
 
-## Status
-
-- Gameplay and races are playable.
-- The Qatar night race renders in full: track, buildings, banners,
-  riders, HUD, split times, and speed indicator.
-- Menus run at approximately 29 FPS on the test device.
-- Race performance is currently around 10-12 FPS on the test device.
-- Known visual issues include a horizontal dark band on the daytime
-  grid, bright boxes left by night-race bloom, and some riders and
-  bikes appearing too white.
+- Fixed: startup black screen, menu background video, white menu and black strip, race and pit black screen, white bike/rider, autosave and career/championship loading, crackling audio, and disappearing bike shadow. See `CHANGELOG.md`.
 
 ## Launcher
 
