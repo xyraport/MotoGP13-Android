@@ -4,7 +4,14 @@ An experimental Android port of MotoGP 13, created through static
 recompilation of the Xbox 360 version, with a native Android launcher.
 This project is under active development.
 
-- Fixed: startup black screen, menu background video, white menu and black strip, race and pit black screen, white bike/rider, autosave and career/championship loading, crackling audio, and disappearing bike shadow. See `CHANGELOG.md`.
+- Fixed: startup black screen
+- menu background video
+- white menu and black strip
+- race and pit black screen
+- white bike/rider
+- autosave and career/championship loading
+- crackling audio
+- and disappearing bike shadow. See `CHANGELOG.md`.
 
 ## Launcher
 
