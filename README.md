@@ -38,3 +38,6 @@ respective owners.
 This project's code is licensed under the GNU GPL v3.0; see `LICENSE`.
 Third-party components remain under their respective licenses; see
 `THIRD_PARTY_NOTICES.md`.
+
+## Credits
+Code assistance by Claude (Anthropic).
